@@ -127,8 +127,17 @@ while ($row = $result->fetch_assoc()) {
         .badge.assigned {
             background-color: #8e24aa;
         }
-        .badge.urgent {
+        .badge.In_Transit {
             background-color: #ff9800;
+        }
+        .badge.Out_for_Delivery {
+            background-color: #ff9800;
+        }
+        .badge.Delivered {
+            background-color: #4CAF50;
+        }
+        .badge.Unable_to_Deliver {
+            background-color: #6c0000ff;
         }
         .actions {
             display: flex;
@@ -291,9 +300,9 @@ while ($row = $result->fetch_assoc()) {
                 <!-- Empty state for orders -->
                 <div>
                     <?php foreach($items as $i){ ?>
-                        <div class='order-card <?= $i['status'] ?> ' data-id=<?= $i['K_ID']  ?>>
+                        <div class='order-card <?= $i['status'] ?> ' data-id=<?= $i['Ord_No']  ?>>
                         <div class="order-header">
-                    <span class= "badge <?= $i['status']=='ordered'? 'new' : $i['status'] ?>" ><?= $i['status']=='ordered'? 'New' : $i['status']  ?></span>
+                    <span class= "badge <?= $i['status']=='ordered'? 'new' : str_replace(' ', '_', $i['status']) ?>" ><?= $i['status']=='ordered'? 'New' : $i['status']  ?></span>
                     <strong>Order #<?php echo $i['Ord_No'] ?></strong> - <?php echo $i['name'] ?>
                 </div>
                 <div class="order-details">
@@ -306,15 +315,17 @@ while ($row = $result->fetch_assoc()) {
                 </div>
                 <div class="actions">
                     <?php  if($i['status']=='approved'){ ?>
-                        <button class="assign-btn" data-id="<?= $i['K_ID'] ?>" onclick="assigndelivery(this.getAttribute('data-id'),'<?= $i['U_ID'] ?>')">Assign Delivery</button>
-                        <?php  }elseif($i['status']=='rejected'){  ?> 
-                            <button class="approve-btn" data-id="<?= $i['K_ID']?>" onclick="handleOrderApproval(this.getAttribute('data-id'))">Reconsider</button>
-
-                                <?php  }elseif($i['status']=='assigned'){  ?> 
-                              <?php }else{  ?>
+                            <button class="assign-btn" data-id="<?= $i['Ord_No'] ?>" onclick="assigndelivery(this.getAttribute('data-id'),'<?= $i['U_ID'] ?>')">Assign Delivery</button>
+                        <?php  }
+                        elseif($i['status']=='rejected'){  ?> 
+                            <button class="approve-btn" data-id="<?= $i['Ord_No']?>" onclick="handleOrderApproval(this.getAttribute('data-id'))">Reconsider</button>
+                        <?php  }
+                        elseif($i['status']=='assigned'){  ?> 
+                              <?php }
+                        elseif($i['status']=='ordered'){  ?>
                   
-                    <button class="approve-btn" data-id="<?= $i['K_ID']?>" onclick="handleOrderApproval(this.getAttribute('data-id'))" >Approve</button>
-                    <button class="reject-btn" data-id="<?= $i['K_ID']?>" onclick="openRejectionModal(this.getAttribute('data-id'))">Reject</button>
+                    <button class="approve-btn" data-id="<?= $i['Ord_No']?>" onclick="handleOrderApproval(this.getAttribute('data-id'), <?= $i['K_ID'] ?>)">Approve</button>
+                    <button class="reject-btn" data-id="<?= $i['Ord_No']?>" onclick="openRejectionModal(this.getAttribute('data-id'))">Reject</button>
                     <?php } ?>
                     
                 
@@ -442,10 +453,16 @@ while ($row = $result->fetch_assoc()) {
         }
         
         // Handle order approval functionality
-        async function handleOrderApproval(orderId) {
+        async function handleOrderApproval(orderId, ktype=0) {
             let updateForm = new FormData();
-            updateForm.append('K_ID', orderId);
+            updateForm.append('Order_No', orderId);
             updateForm.append('Status', 'approved');
+            if(ktype == 0){
+                updateForm.append('Kit_S_Type', 'basic'); 
+            } else if(ktype == 1){
+                updateForm.append('Kit_S_Type', 'premium'); 
+            } 
+
 
             try {
                 const response = await fetch('update_kit_status.php', {
@@ -511,7 +528,7 @@ while ($row = $result->fetch_assoc()) {
             const rejectionNotes = document.getElementById('rejectionNotes').value;
             
             let rejectForm = new FormData();
-            rejectForm.append('K_ID', orderId);
+            rejectForm.append('Order_No', orderId);
             rejectForm.append('Status', 'rejected');
             rejectForm.append('Reason', rejectionReason);
             rejectForm.append('Notes', rejectionNotes);
@@ -549,7 +566,7 @@ while ($row = $result->fetch_assoc()) {
                 
                 // Update kit status to assigned
                 let statusForm = new FormData();
-                statusForm.append('K_ID', orderId);
+                statusForm.append('Order_No', orderId);
                 statusForm.append('Status', 'assigned');
 
                 fetch('update_kit_status.php', {

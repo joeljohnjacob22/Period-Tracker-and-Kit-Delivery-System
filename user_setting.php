@@ -102,7 +102,7 @@ if ($result->num_rows > 0) {
             if (data.includes("successfully")) {
                 document.getElementById("message").style.color = "green";
                 setTimeout(() => {
-                    window.location.href = "user_dashboard.html";
+                    window.location.href = "kit.php";
                 }, 1500);
             } else {
                 document.getElementById("message").style.color = "red";
