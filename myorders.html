@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f6f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #d63384;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            color: #444;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .delivered {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #d63384;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .btn:hover {
+            background-color: #b92d6f;
+        }
+
+        @media (max-width: 600px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            tr {
+                margin-bottom: 15px;
+            }
+            th {
+                display: none;
+            }
+            td {
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+            }
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 10px;
+                width: 45%;
+                text-align: left;
+                font-weight: bold;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>My Orders</header>
+
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="Order ID">#ORD1023</td>
+                    <td data-label="Date">10 Oct 2025</td>
+                    <td data-label="Items">Period Kit</td>
+                    <td data-label="Total">₹499</td>
+                    <td data-label="Status"><span class="status delivered">Delivered</span></td>
+                    <td data-label="Action"><a href="#" class="btn">View</a></td>
+                </tr>
+                <tr>
+                    <td data-label="Order ID">#ORD1024</td>
+                    <td data-label="Date">08 Oct 2025</td>
+                    <td data-label="Items">Pain Relief Roll-On</td>
+                    <td data-label="Total">₹299</td>
+                    <td data-label="Status"><span class="status pending">Pending</span></td>
+                    <td data-label="Action"><a href="#" class="btn">Track</a></td>
+                </tr>
+                <tr>
+                    <td data-label="Order ID">#ORD1021</td>
+                    <td data-label="Date">04 Oct 2025</td>
+                    <td data-label="Items">Sanitary Pads Pack</td>
+                    <td data-label="Total">₹199</td>
+                    <td data-label="Status"><span class="status cancelled">Cancelled</span></td>
+                    <td data-label="Action"><a href="#" class="btn">Reorder</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
+                                            

@@ -150,7 +150,7 @@ $conn->close();
             <label>Password:</label>
             <input type="password" name="password" placeholder="Enter Password" required>
         </div>
-        <button type="submit" class="submit-btn">Register</button>
+        <button type="submit" class="submit-btn" onClick="alert('Registered! Please continue to log in.');">Register</button>
     </form>
     <p>Already have an account? <a href="user_login.html">Login here</a></p>
 </div>

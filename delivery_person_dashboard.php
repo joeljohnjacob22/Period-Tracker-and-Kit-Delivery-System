@@ -14,7 +14,7 @@ if ($conn->connect_error) {
     die(json_encode(["error" => "Connection failed: " . $conn->connect_error]));
 }
 
-$sql = "SELECT k.Ord_No, k.TYPE, u.Address, k.status FROM order_details o LEFT JOIN kits k on k.Ord_No=o.ORDER_ID LEFT JOIN user u on k.U_ID=u.U_ID WHERE o.DP_ID = ?";
+$sql = "SELECT k.Ord_No, k.TYPE, u.address, k.status FROM order_details o LEFT JOIN kits k ON k.Ord_No = o.K_ID LEFT JOIN user u ON k.U_ID = u.U_ID WHERE o.DP_ID = ?;";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $_SESSION['U_ID']);
 $stmt->execute();
@@ -26,7 +26,7 @@ if ($result->num_rows > 0) {
         $deliveries[] = [
             "delivery_id" => $row["Ord_No"],
             "kit_items" => $row["TYPE"],
-            "address" => $row["Address"],
+            "address" => $row["address"],
             "status" => $row["status"]
         ];
     }

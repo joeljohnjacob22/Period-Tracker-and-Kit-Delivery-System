@@ -17,6 +17,15 @@ $kit_type = $_GET['kit'];
 
 // Check inventory for the selected kit
 $check = $conn->prepare("SELECT * FROM inventory_items WHERE category = ? AND stock>0");
+
+// Alternative Logic if it does not work well enough
+// $check = $conn->prepare("SELECT * FROM inventory_items WHERE category = ? AND stock=0");
+// $check->bind_param("s", $kit_type);
+// $check->execute();
+// $inventoryResult = $check->get_result();
+
+// if ($inventoryResult->num_rows !== 0) {
+
 $check->bind_param("s", $kit_type);
 $check->execute();
 $inventoryResult = $check->get_result();
@@ -27,7 +36,7 @@ if ($inventoryResult->num_rows === 0) {
     <div class='error-box'>
         <h2>🚫 Out of Stock</h2>
         <p>Sorry, the <strong>$kit_type</strong> kit is currently unavailable.</p>
-        <a href='kit.html'>← Go Back</a>
+        <a href='kit.php'>← Go Back</a>
     </div>
     <style>
         body {
@@ -73,7 +82,13 @@ $stmt = $conn->prepare("INSERT INTO kits (TYPE, U_ID) VALUES (?, ?)");
 $stmt->bind_param("si", $kit_type, $_SESSION['U_ID']);
 
 if ($stmt->execute()) {
-    // ✅ Kit request inserted successfully, redirect to available_products.html
+    if($kit_type == 0){
+        $kit_s_type = "basic";
+    } elseif($kit_type == 1){
+        $kit_s_type = "premium";
+    }
+    $stmt = $conn->prepare("UPDATE inventory_items SET stock = stock - 1 WHERE category = ? AND stock>0");
+    $stmt->bind_param("s", $kit_s_type);
     header("Location: available_products.php");
     exit;
 } else {
